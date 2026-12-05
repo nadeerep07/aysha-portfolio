@@ -994,6 +994,7 @@ button {
 .story-section {
   background-color: var(--bg-stone);
   padding: clamp(5rem, 9vw, 8.5rem) 0;
+  border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
 }
 
