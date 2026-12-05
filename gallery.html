@@ -59,7 +59,7 @@
   </aside>
 
   <!-- ── Floating Glass Header ──────────────────────────────── -->
-  <header class="site-header scrolled" id="siteHeader">
+  <header class="site-header" id="siteHeader">
     <a href="index.html" class="brand-mark" aria-label="Aysha Hyder Home">
       <span class="brand-monogram">A<span>.</span></span>
       <span class="brand-meta">
@@ -410,12 +410,14 @@
   </footer>
 
   <script>
-    // Top scroll progress line
+    // Top scroll progress line + floating nav pill transition
+    const siteHeader = document.getElementById('siteHeader');
     const scrollProgress = document.getElementById('scrollProgress');
     window.addEventListener('scroll', () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
       scrollProgress.style.width = `${pct}%`;
+      siteHeader.classList.toggle('scrolled', window.scrollY > 36);
     }, { passive: true });
 
     // Floating editorial cursor pill
