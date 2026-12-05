@@ -2,243 +2,597 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Full Gallery — Aysha Model Portfolio</title>
-    <meta name="description" content="Complete photography archive of Aysha — editorial model. Browse all shoots, portraits, and fashion campaigns.">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' font-family='serif' fill='%23C8A97E'%3EA%3C/text%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lookbook Archive — Aysha Hyder</title>
+  <meta name="description"
+    content="Curated studio and editorial photography archive of Aysha Hyder — fashion &amp; editorial model based in Kerala, India.">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F6F2ED'/%3E%3Ctext x='50' y='74' text-anchor='middle' font-size='70' font-family='Georgia,serif' fill='%234B151C'%3EA.%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="top">
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-        <button class="lightbox-close" id="lightboxClose" aria-label="Close">ESC / CLOSE</button>
-        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">&#8592;</button>
-        <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged portfolio image">
-        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">&#8594;</button>
+  <!-- Top Scroll Progress Line -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Subtle Floating Editorial Cursor Pill -->
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true">VIEW</div>
+
+  <!-- Editorial Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close viewer">Close [ESC]</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8592;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Archive portrait">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">&#8594;</button>
+  </div>
+
+  <!-- Slide-out Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <div>
+      <div class="drawer-top">
+        <span class="brand-name">Aysha Hyder</span>
+        <button class="drawer-close" id="drawerClose" aria-label="Close menu">Close &times;</button>
+      </div>
+      <nav class="drawer-links">
+        <a href="index.html" class="drawer-link">Home <span>01</span></a>
+        <a href="index.html#lookbook" class="drawer-link">Portfolio <span>02</span></a>
+        <a href="index.html#motion" class="drawer-link">Motion Reel <span>03</span></a>
+        <a href="index.html#story" class="drawer-link">Dossier <span>04</span></a>
+        <a href="gallery.html" class="drawer-link">Full Archive <span>05</span></a>
+        <a href="index.html#contact" class="drawer-link">Contact <span>06</span></a>
+      </nav>
     </div>
+    <div class="drawer-footer">
+      <span>KERALA, INDIA &bull; 10.85&deg; N</span>
+      <a href="mailto:ayshaahyder@gmail.com">ayshaahyder@gmail.com</a>
+    </div>
+  </aside>
 
-    <!-- ── Gallery Nav Bar ──────────────────────────────────── -->
-    <nav class="gallery-nav-bar" aria-label="Gallery navigation">
-        <a href="index.html" class="gallery-return" id="returnLink">
-            <span class="gallery-return-arrow"></span>
-            Back to Portfolio
-        </a>
-        <span style="font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim);">AYSHA.</span>
+  <!-- ── Floating Glass Header ──────────────────────────────── -->
+  <header class="site-header scrolled" id="siteHeader">
+    <a href="index.html" class="brand-mark" aria-label="Aysha Hyder Home">
+      <span class="brand-monogram">A<span>.</span></span>
+      <span class="brand-meta">
+        <span class="brand-name">Aysha Hyder</span>
+        <span class="brand-role">Editorial Model</span>
+      </span>
+    </a>
+
+    <nav class="nav-center" aria-label="Primary navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#lookbook" class="nav-link">Portfolio</a>
+      <a href="index.html#motion" class="nav-link">Motion</a>
+      <a href="index.html#story" class="nav-link">About</a>
+      <a href="gallery.html" class="nav-link is-active">Gallery</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
     </nav>
 
-    <!-- ── Gallery Header ───────────────────────────────────── -->
-    <section class="gallery-page-header">
-        <h1 class="animate-up">Full <em>Gallery</em></h1>
-        <p class="gallery-subtitle animate-up" style="animation-delay: 0.15s;">Chronological Photography</p>
-        <p class="gallery-count animate-up" id="galleryCount" style="animation-delay: 0.25s;">29 images</p>
-    </section>
+    <div class="header-right">
+      <span class="header-locale">IND &middot; 2026</span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
 
-    <!-- ── Masonry Gallery ───────────────────────────────────── -->
-    <section class="masonry-gallery" id="masonryGallery" aria-label="Photo gallery">
-        <div class="masonry-item reveal" data-category="editorial" data-src="images/gallery1.jpeg">
-            <img src="images/gallery1.jpeg" alt="Editorial portrait 1" loading="lazy">
-            <div class="masonry-hover-label"><span>Editorial</span></div>
+  <!-- ── Gallery Header & Controls ──────────────────────────── -->
+  <section class="gallery-hero">
+    <div class="container">
+      <div class="gallery-hero-inner">
+        <div>
+          <span class="eyebrow">Curated Archive // 2026</span>
+          <h1 class="gallery-heading">The <em>Lookbook</em></h1>
         </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery2.jpeg">
-            <img src="images/gallery2.jpeg" alt="Outdoor portrait 2" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
+        <div class="gallery-meta">
+          <p class="gallery-count" id="galleryCount">15 Portraits</p>
+          <p class="gallery-sub">Studio &bull; Fashion &bull; Monochrome</p>
         </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery3.jpeg">
-            <img src="images/gallery3.jpeg" alt="Outdoor portrait 3" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="studio" data-src="images/gallery4.jpeg">
-            <img src="images/gallery4.jpeg" alt="Studio portrait 4" loading="lazy">
-            <div class="masonry-hover-label"><span>Studio</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery5.jpeg">
-            <img src="images/gallery5.jpeg" alt="Outdoor portrait 5" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="editorial" data-src="images/gallery6.jpeg">
-            <img src="images/gallery6.jpeg" alt="Editorial portrait 6" loading="lazy">
-            <div class="masonry-hover-label"><span>Editorial</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery7.jpeg">
-            <img src="images/gallery7.jpeg" alt="Outdoor portrait 7" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="editorial" data-src="images/gallery8.jpeg">
-            <img src="images/gallery8.jpeg" alt="Editorial portrait 8" loading="lazy">
-            <div class="masonry-hover-label"><span>Editorial</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery9.jpeg">
-            <img src="images/gallery9.jpeg" alt="Outdoor portrait 9" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery10.jpeg">
-            <img src="images/gallery10.jpeg" alt="Outdoor portrait 10" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="editorial" data-src="images/gallery11.jpeg">
-            <img src="images/gallery11.jpeg" alt="Editorial portrait 11" loading="lazy">
-            <div class="masonry-hover-label"><span>Editorial</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery12.jpeg">
-            <img src="images/gallery12.jpeg" alt="Outdoor portrait 12" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery13.jpeg">
-            <img src="images/gallery13.jpeg" alt="Outdoor portrait 13" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="editorial" data-src="images/gallery14.jpeg">
-            <img src="images/gallery14.jpeg" alt="Editorial portrait 14" loading="lazy">
-            <div class="masonry-hover-label"><span>Editorial</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery15.jpeg">
-            <img src="images/gallery15.jpeg" alt="Outdoor portrait 15" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery16.jpeg">
-            <img src="images/gallery16.jpeg" alt="Outdoor portrait 16" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
+      </div>
+
+      <div class="gallery-controls">
+        <div class="filter-bar" role="tablist" aria-label="Filter gallery by category">
+          <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All (15)</button>
+          <button class="filter-btn" data-filter="studio" role="tab" aria-selected="false">Studio (8)</button>
+          <button class="filter-btn" data-filter="fashion" role="tab" aria-selected="false">Fashion (9)</button>
+          <button class="filter-btn" data-filter="architectural" role="tab" aria-selected="false">Editorial (7)</button>
+          <button class="filter-btn" data-filter="monochrome" role="tab" aria-selected="false">Monochrome (3)</button>
         </div>
 
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery18.jpeg">
-            <img src="images/gallery18.jpeg" alt="Outdoor portrait 18" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
+        <div class="view-switcher" role="group" aria-label="Layout view">
+          <button class="view-btn is-active" id="viewEditorial" aria-pressed="true">Editorial</button>
+          <button class="view-btn" id="viewIndex" aria-pressed="false">Index</button>
         </div>
-        <div class="masonry-item reveal" data-category="studio" data-src="images/gallery19.jpeg">
-            <img src="images/gallery19.jpeg" alt="Studio portrait 19" loading="lazy">
-            <div class="masonry-hover-label"><span>Studio</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery20.jpeg">
-            <img src="images/gallery20.jpeg" alt="Outdoor portrait 20" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="bw" data-src="images/gallery21.jpeg">
-            <img src="images/gallery21.jpeg" alt="Black and white portrait 21" loading="lazy">
-            <div class="masonry-hover-label"><span>B&amp;W</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="editorial" data-src="images/gallery22.jpeg">
-            <img src="images/gallery22.jpeg" alt="Editorial portrait 22" loading="lazy">
-            <div class="masonry-hover-label"><span>Editorial</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery23.jpeg">
-            <img src="images/gallery23.jpeg" alt="Outdoor portrait 23" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="editorial" data-src="images/gallery24.jpeg">
-            <img src="images/gallery24.jpeg" alt="Editorial portrait 24" loading="lazy">
-            <div class="masonry-hover-label"><span>Editorial</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="editorial" data-src="images/gallery25.jpeg">
-            <img src="images/gallery25.jpeg" alt="Editorial portrait 25" loading="lazy">
-            <div class="masonry-hover-label"><span>Editorial</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery26.jpeg">
-            <img src="images/gallery26.jpeg" alt="Outdoor portrait 26" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery27.jpeg">
-            <img src="images/gallery27.jpeg" alt="Outdoor portrait 27" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="editorial" data-src="images/gallery28.jpeg">
-            <img src="images/gallery28.jpeg" alt="Editorial portrait 28" loading="lazy">
-            <div class="masonry-hover-label"><span>Editorial</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="studio" data-src="images/gallery29.jpeg">
-            <img src="images/gallery29.jpeg" alt="Studio portrait 29" loading="lazy">
-            <div class="masonry-hover-label"><span>Studio</span></div>
-        </div>
-        <div class="masonry-item reveal" data-category="outdoor" data-src="images/gallery30.jpeg">
-            <img src="images/gallery30.jpeg" alt="Outdoor portrait 30" loading="lazy">
-            <div class="masonry-hover-label"><span>Outdoor</span></div>
-        </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <footer class="footer-2026">
-        <span>&copy; 2026 Aysha. All rights reserved.</span>
-        <a href="index.html" style="font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 1px; color: var(--text-dim); transition: color 0.3s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-dim)'">← Back to Portfolio</a>
-    </footer>
+  <!-- ── Luxury Editorial Magazine Spread ───────────────────── -->
+  <main class="archive-section">
+    <div class="container">
+      <div class="archive-grid is-editorial" id="archiveGrid">
 
-    <script>
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="studio monochrome"
+          data-src="images/hero-editorial.jpg" data-caption="01 — Monochrome Study I / Silver Studio" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/hero-editorial.jpg" alt="Monochrome studio editorial portrait" loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Monochrome Study I</span>
+              <span class="archive-cat">Silver Studio</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">01 / 15</span>
+            <span>Studio &middot; B&amp;W</span>
+          </div>
+        </article>
 
-        // ── Intersection Observer ─────────────────────────────
-        const revealEls = document.querySelectorAll('.reveal, .animate-up');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
-        revealEls.forEach(el => observer.observe(el));
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="studio fashion"
+          data-src="images/editorial-1.jpg" data-caption="02 — Noir &amp; Burgundy / Studio Editorial" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/editorial-1.jpg" alt="Studio portrait against deep burgundy backdrop" loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Noir &amp; Burgundy</span>
+              <span class="archive-cat">Studio Editorial</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">02 / 15</span>
+            <span>Studio</span>
+          </div>
+        </article>
 
-        // ── Gallery Items ─────────────────────────────────────
-        const allItems = document.querySelectorAll('.masonry-item');
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="fashion architectural"
+          data-src="images/editorial-2.jpg" data-caption="03 — Soft Drape / Warm Ivory Plaster" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/editorial-2.jpg" alt="Blush saree fashion editorial against warm ivory wall"
+              loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Soft Drape</span>
+              <span class="archive-cat">Fashion Lookbook</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">03 / 15</span>
+            <span>Fashion</span>
+          </div>
+        </article>
 
-        // ── Lightbox ──────────────────────────────────────────
-        const lightbox      = document.getElementById('lightbox');
-        const lightboxImg   = document.getElementById('lightboxImg');
-        const lightboxClose = document.getElementById('lightboxClose');
-        const lightboxPrev  = document.getElementById('lightboxPrev');
-        const lightboxNext  = document.getElementById('lightboxNext');
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="fashion architectural"
+          data-src="images/editorial-4.jpg" data-caption="04 — Crimson Poise / Limestone Studio" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/editorial-4.jpg" alt="Crimson shirt editorial portrait in warm ivory architectural studio"
+              loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Crimson Poise</span>
+              <span class="archive-cat">Limestone Studio</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">04 / 15</span>
+            <span>Editorial</span>
+          </div>
+        </article>
 
-        let visibleItems = [];
-        let currentIndex = 0;
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="studio fashion"
+          data-src="images/editorial-5.jpg" data-caption="05 — Graphic Check / Beauty Studio" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/editorial-5.jpg" alt="Checkered shirt beauty close-up against clean light gray studio"
+              loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Graphic Check</span>
+              <span class="archive-cat">Beauty Studio</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">05 / 15</span>
+            <span>Beauty</span>
+          </div>
+        </article>
 
-        function getVisibleItems() {
-            return Array.from(allItems).filter(i => !i.classList.contains('filtered-out'));
-        }
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="studio fashion"
+          data-src="images/editorial-3.jpg" data-caption="06 — Sculpted Form / Warm Sand Studio" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/editorial-3.jpg" alt="Editorial arms-up pose against warm sand studio" loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Sculpted Form</span>
+              <span class="archive-cat">Warm Sand Studio</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">06 / 15</span>
+            <span>Studio</span>
+          </div>
+        </article>
 
-        function openLightbox(index) {
-            visibleItems = getVisibleItems();
-            currentIndex = index;
-            lightboxImg.src = visibleItems[currentIndex].dataset.src;
-            lightboxImg.alt = visibleItems[currentIndex].querySelector('img').alt;
-            lightbox.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="architectural fashion"
+          data-src="images/editorial-8.jpg" data-caption="07 — Travertine &amp; Wine / Architectural Campaign"
+          tabindex="0" role="button">
+          <div class="archive-frame">
+            <img src="images/editorial-8.jpg" alt="Editorial portrait leaning on travertine stone against wine backdrop"
+              loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Travertine &amp; Wine</span>
+              <span class="archive-cat">Campaign</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">07 / 15</span>
+            <span>Editorial</span>
+          </div>
+        </article>
 
-        function closeLightbox() {
-            lightbox.classList.remove('open');
-            document.body.style.overflow = '';
-        }
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="studio monochrome"
+          data-src="images/editorial-bw-2.jpg" data-caption="08 — Monochrome Study II / Cutout Noir" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/editorial-bw-2.jpg" alt="High-contrast black and white studio portrait" loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Monochrome Study II</span>
+              <span class="archive-cat">Cutout Noir</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">08 / 15</span>
+            <span>Monochrome</span>
+          </div>
+        </article>
 
-        function prevImage() {
-            currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
-            lightboxImg.src = visibleItems[currentIndex].dataset.src;
-        }
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="studio"
+          data-src="images/editorial-7.jpg" data-caption="09 — Atelier Stance / Espresso Studio" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/editorial-7.jpg" alt="Three-quarter fashion pose against warm espresso studio backdrop"
+              loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Atelier Stance</span>
+              <span class="archive-cat">Espresso Studio</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">09 / 15</span>
+            <span>Studio</span>
+          </div>
+        </article>
 
-        function nextImage() {
-            currentIndex = (currentIndex + 1) % visibleItems.length;
-            lightboxImg.src = visibleItems[currentIndex].dataset.src;
-        }
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="studio architectural"
+          data-src="images/editorial-story.jpg" data-caption="10 — Quiet Profile / Warm Taupe Studio" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/editorial-story.jpg" alt="Side profile editorial portrait in warm taupe studio"
+              loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Quiet Profile</span>
+              <span class="archive-cat">Taupe Studio</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">10 / 15</span>
+            <span>Editorial</span>
+          </div>
+        </article>
 
-        allItems.forEach((item, i) => {
-            item.addEventListener('click', () => {
-                const visible = getVisibleItems();
-                const vIdx = visible.indexOf(item);
-                if (vIdx !== -1) openLightbox(vIdx);
-            });
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="architectural fashion"
+          data-src="images/gallery13.jpeg" data-caption="11 — The Library I / Moody Editorial" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/gallery13.jpeg" alt="Editorial portrait holding a book in moody library" loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">The Library I</span>
+              <span class="archive-cat">Moody Editorial</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">11 / 15</span>
+            <span>Editorial</span>
+          </div>
+        </article>
+
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="architectural fashion"
+          data-src="images/gallery15.jpeg" data-caption="12 — The Library II / Quiet Glance" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/gallery15.jpeg" alt="Moody indoor editorial portrait by bookshelf" loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">The Library II</span>
+              <span class="archive-cat">Quiet Glance</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">12 / 15</span>
+            <span>Editorial</span>
+          </div>
+        </article>
+
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="architectural fashion"
+          data-src="images/gallery16.jpeg" data-caption="13 — The Library III / Atelier Mood" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/gallery16.jpeg" alt="Indoor fashion portrait in warm dark library" loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">The Library III</span>
+              <span class="archive-cat">Atelier Mood</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">13 / 15</span>
+            <span>Editorial</span>
+          </div>
+        </article>
+
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="monochrome"
+          data-src="images/gallery18.jpeg" data-caption="14 — Natural Light B&amp;W / Close-Up" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/gallery18.jpeg" alt="Black and white natural light close-up portrait" loading="lazy">
+            <div class="archive-overlay">
+              <span class="archive-label">Natural Light B&amp;W</span>
+              <span class="archive-cat">Monochrome</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">14 / 15</span>
+            <span>Monochrome</span>
+          </div>
+        </article>
+
+        <article class="archive-card reveal" data-cursor="VIEW" data-category="studio"
+          data-src="images/gallery21.jpeg" data-caption="15 — Amber Glow / Intimate Portrait" tabindex="0"
+          role="button">
+          <div class="archive-frame">
+            <img src="images/gallery21.jpeg" alt="Warm amber close-up editorial portrait" loading="lazy"
+              style="object-position: center 25%;">
+            <div class="archive-overlay">
+              <span class="archive-label">Amber Glow</span>
+              <span class="archive-cat">Intimate Study</span>
+            </div>
+          </div>
+          <div class="archive-plate">
+            <span class="archive-plate-num">15 / 15</span>
+            <span>Studio</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Signature Burgundy Footer ──────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-quote-wrap">
+          <span class="footer-quote-mark" aria-hidden="true">&ldquo;</span>
+          <p class="footer-quote">
+            Every photograph captures more than a look—it captures a feeling.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#lookbook">Portfolio</a>
+          <a href="index.html#motion">Motion</a>
+          <a href="index.html#story">About</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <div class="footer-socials" aria-label="Social profiles">
+          <a href="https://www.instagram.com/ay.ysshhaa?igsh=cXRuY2tuN21nN2Zi" target="_blank"
+            rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          <a href="https://www.linkedin.com/in/aysha-hyder-53ba15283" target="_blank"
+            rel="noopener noreferrer" aria-label="LinkedIn">IN</a>
+          <a href="mailto:ayshaahyder@gmail.com" aria-label="Email">EM</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aysha Hyder &nbsp;|&nbsp; All Rights Reserved</span>
+        <a href="#top" class="back-to-top">Back to Top <span aria-hidden="true">&#8963;</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Top scroll progress line
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      scrollProgress.style.width = `${pct}%`;
+    }, { passive: true });
+
+    // Floating editorial cursor pill
+    const cursorPill = document.getElementById('cursorPill');
+    if (cursorPill && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        cursorPill.style.left = `${e.clientX}px`;
+        cursorPill.style.top = `${e.clientY}px`;
+      }, { passive: true });
+
+      document.querySelectorAll('[data-cursor]').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          cursorPill.textContent = el.dataset.cursor;
+          cursorPill.classList.add('is-visible');
         });
-
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightboxPrev.addEventListener('click', prevImage);
-        lightboxNext.addEventListener('click', nextImage);
-        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('open')) return;
-            if (e.key === 'Escape')      closeLightbox();
-            if (e.key === 'ArrowLeft')  prevImage();
-            if (e.key === 'ArrowRight') nextImage();
+        el.addEventListener('mouseleave', () => {
+          cursorPill.classList.remove('is-visible');
         });
-    </script>
+      });
+    }
+
+    // Slide-out drawer
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerClose = document.getElementById('drawerClose');
+
+    function setDrawer(open) {
+      mobileDrawer.classList.toggle('open', open);
+      drawerBackdrop.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    menuToggle.addEventListener('click', () => setDrawer(true));
+    drawerClose.addEventListener('click', () => setDrawer(false));
+    drawerBackdrop.addEventListener('click', () => setDrawer(false));
+    document.querySelectorAll('.drawer-link').forEach((link) => {
+      link.addEventListener('click', () => setDrawer(false));
+    });
+
+    // Reveal animations
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    // Category filtering + Editorial/Index layout switcher
+    const archiveGrid = document.getElementById('archiveGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const archiveCards = Array.from(document.querySelectorAll('.archive-card'));
+    const galleryCount = document.getElementById('galleryCount');
+    const viewEditorialBtn = document.getElementById('viewEditorial');
+    const viewIndexBtn = document.getElementById('viewIndex');
+    let currentFilter = 'all';
+    let currentView = 'editorial';
+
+    function applyGridMode() {
+      archiveGrid.classList.toggle('is-editorial', currentView === 'editorial');
+      archiveGrid.classList.toggle('is-index', currentView === 'index');
+      archiveGrid.classList.toggle('is-filtered', currentView === 'editorial' && currentFilter !== 'all');
+    }
+
+    function updateCount() {
+      const visible = archiveCards.filter((c) => !c.classList.contains('is-hidden')).length;
+      galleryCount.textContent = `${visible} Portrait${visible === 1 ? '' : 's'}`;
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        archiveCards.forEach((card) => {
+          const cats = (card.dataset.category || '').split(' ');
+          const match = currentFilter === 'all' || cats.includes(currentFilter);
+          card.classList.toggle('is-hidden', !match);
+          if (match) card.classList.add('is-visible');
+        });
+        applyGridMode();
+        updateCount();
+      });
+    });
+
+    viewEditorialBtn.addEventListener('click', () => {
+      currentView = 'editorial';
+      viewEditorialBtn.classList.add('is-active');
+      viewEditorialBtn.setAttribute('aria-pressed', 'true');
+      viewIndexBtn.classList.remove('is-active');
+      viewIndexBtn.setAttribute('aria-pressed', 'false');
+      applyGridMode();
+    });
+
+    viewIndexBtn.addEventListener('click', () => {
+      currentView = 'index';
+      viewIndexBtn.classList.add('is-active');
+      viewIndexBtn.setAttribute('aria-pressed', 'true');
+      viewEditorialBtn.classList.remove('is-active');
+      viewEditorialBtn.setAttribute('aria-pressed', 'false');
+      applyGridMode();
+    });
+
+    // Lightbox across currently visible cards
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    let visibleList = [];
+    let currentIdx = 0;
+
+    function getVisibleCards() {
+      return archiveCards.filter((c) => !c.classList.contains('is-hidden'));
+    }
+
+    function openLightbox(card) {
+      visibleList = getVisibleCards();
+      currentIdx = visibleList.indexOf(card);
+      if (currentIdx === -1) return;
+      renderLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderLightbox() {
+      const card = visibleList[currentIdx];
+      lightboxImg.src = card.dataset.src;
+      lightboxImg.alt = card.querySelector('img').alt;
+      lightboxCaption.textContent = card.dataset.caption || '';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    archiveCards.forEach((card) => {
+      card.addEventListener('click', () => openLightbox(card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(card);
+        }
+      });
+    });
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxPrev').addEventListener('click', () => {
+      currentIdx = (currentIdx - 1 + visibleList.length) % visibleList.length;
+      renderLightbox();
+    });
+    document.getElementById('lightboxNext').addEventListener('click', () => {
+      currentIdx = (currentIdx + 1) % visibleList.length;
+      renderLightbox();
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') {
+        currentIdx = (currentIdx - 1 + visibleList.length) % visibleList.length;
+        renderLightbox();
+      }
+      if (e.key === 'ArrowRight') {
+        currentIdx = (currentIdx + 1) % visibleList.length;
+        renderLightbox();
+      }
+    });
+  </script>
 </body>
 
 </html>

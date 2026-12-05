@@ -1,0 +1,31 @@
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Unused local images (kept locally, excluded from Git)
+images/about.jpeg
+images/hero.jpeg
+images/gallery1.jpeg
+images/gallery2.jpeg
+images/gallery3.jpeg
+images/gallery4.jpeg
+images/gallery5.jpeg
+images/gallery6.jpeg
+images/gallery7.jpeg
+images/gallery8.jpeg
+images/gallery9.jpeg
+images/gallery10.jpeg
+images/gallery11.jpeg
+images/gallery12.jpeg
+images/gallery14.jpeg
+images/gallery17.png
+images/gallery19.jpeg
+images/gallery20.jpeg
+images/gallery22.jpeg
+images/gallery23.jpeg
+images/gallery24.jpeg
+images/gallery25.jpeg
+images/gallery26.jpeg
+images/gallery27.jpeg
+images/gallery29.jpeg
+images/gallery30.jpeg

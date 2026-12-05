@@ -2,357 +2,628 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aysha — Editorial &amp; Fashion Model Portfolio</title>
-    <meta name="description"
-        content="Official portfolio of Aysha — editorial model based in Kerala, India. Cinematic fashion photography for lookbooks, campaigns, and creative collaborations.">
-    <meta name="keywords" content="Aysha, model portfolio, editorial model, fashion photography, Kerala model">
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' font-family='serif' fill='%23C8A97E'%3EA%3C/text%3E%3C/svg%3E">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aysha Hyder — Editorial &amp; Fashion Model</title>
+  <meta name="description"
+    content="Official portfolio of Aysha Hyder — editorial and fashion model based in Kerala, India. Available for campaigns, lookbooks, motion reels, and creative collaborations.">
+  <meta name="keywords" content="Aysha Hyder, model portfolio, editorial model, fashion photography, Kerala model">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F6F2ED'/%3E%3Ctext x='50' y='74' text-anchor='middle' font-size='70' font-family='Georgia,serif' fill='%234B151C'%3EA.%3C/text%3E%3C/svg%3E">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="top">
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-        <button class="lightbox-close" id="lightboxClose" aria-label="Close">ESC / CLOSE</button>
-        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8592;</button>
-        <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged portfolio image">
-        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">&#8594;</button>
+  <!-- Top Scroll Progress Line -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Subtle Floating Editorial Cursor Pill -->
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true">VIEW</div>
+
+  <!-- Editorial Lightbox (Supports Portraits & Motion Reels) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close viewer">Close [ESC]</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous item">&#8592;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Editorial portrait">
+    <video class="lightbox-video" id="lightboxVideo" controls playsinline></video>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next item">&#8594;</button>
+  </div>
+
+  <!-- Slide-out Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <div>
+      <div class="drawer-top">
+        <span class="brand-name">Aysha Hyder</span>
+        <button class="drawer-close" id="drawerClose" aria-label="Close menu">Close &times;</button>
+      </div>
+      <nav class="drawer-links">
+        <a href="#top" class="drawer-link">Home <span>01</span></a>
+        <a href="#lookbook" class="drawer-link">Portfolio <span>02</span></a>
+        <a href="#motion" class="drawer-link">Motion Reel <span>03</span></a>
+        <a href="#story" class="drawer-link">Dossier <span>04</span></a>
+        <a href="gallery.html" class="drawer-link">Full Archive <span>05</span></a>
+        <a href="#contact" class="drawer-link">Contact <span>06</span></a>
+      </nav>
     </div>
+    <div class="drawer-footer">
+      <span>KERALA, INDIA &bull; 10.85&deg; N</span>
+      <a href="mailto:ayshaahyder@gmail.com">ayshaahyder@gmail.com</a>
+    </div>
+  </aside>
 
-    <!-- ── Navigation ────────────────────────────────────────── -->
-    <nav class="nav-minimal" id="mainNav" aria-label="Main navigation">
-        <a href="#home" class="logo" id="navLogo">AYSHA.</a>
-        <div class="nav-links">
-            <a href="#portfolio" id="navWorks">Works</a>
-            <a href="#about" id="navStory">Story</a>
-            <a href="#contact" id="navContact">Contact</a>
-        </div>
+  <!-- ── Floating Glass Header ──────────────────────────────── -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="brand-mark" aria-label="Aysha Hyder Home">
+      <span class="brand-monogram">A<span>.</span></span>
+      <span class="brand-meta">
+        <span class="brand-name">Aysha Hyder</span>
+        <span class="brand-role">Editorial Model</span>
+      </span>
+    </a>
+
+    <nav class="nav-center" aria-label="Primary navigation">
+      <a href="#top" class="nav-link is-active">Home</a>
+      <a href="#lookbook" class="nav-link">Portfolio</a>
+      <a href="#motion" class="nav-link">Motion</a>
+      <a href="#story" class="nav-link">About</a>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="#contact" class="nav-link">Contact</a>
     </nav>
 
-    <!-- ── Hero — Split Panel ─────────────────────────────────── -->
-    <header id="home" class="hero-2026">
-        <div class="hero-left">
-            <p class="hero-eyebrow">Model Portfolio &bull; 2026</p>
-            <h1 class="hero-name">
-                AY<em>SHA</em>
-            </h1>
-            <p class="hero-tagline">Confidence. Versatility. Authenticity — captured in every frame.</p>
-            <div class="hero-cta-row">
-                <a href="#portfolio" class="btn-modern" id="heroCta">View Works</a>
-                <a href="#contact" class="btn-ghost" id="heroContact">Hire Me</a>
-            </div>
-        </div>
-        <div class="hero-right" aria-hidden="true">
-            <div class="hero-image" style="background-image: url('images/hero.jpeg');"></div>
-            <div class="hero-right-overlay"></div>
-        </div>
-        <div class="scroll-indicator" aria-hidden="true">
-            <span class="line"></span>
-            SCROLL
-        </div>
-    </header>
+    <div class="header-right">
+      <span class="header-locale">IND &middot; 2026</span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
 
-    <!-- ── Stats Bar ─────────────────────────────────────────── -->
-    <div class="stats-bar" aria-label="Quick stats">
-        <div class="stat-item reveal">
-            <span class="stat-number">2026</span>
-            <span class="stat-label">Portfolio Since</span>
-        </div>
-        <div class="stat-item reveal">
-            <span class="stat-number">Freelance</span>
-            <span class="stat-label">Work Type</span>
-        </div>
-        <div class="stat-item reveal">
-            <span class="stat-number">Kerala</span>
-            <span class="stat-label">Based In</span>
-        </div>
+  <!-- ── Futuristic Diagonal-Split Hero ─────────────────────── -->
+  <section class="hero-editorial" aria-label="Introduction">
+    <div class="hero-media">
+      <img src="images/hero-editorial.jpg" id="heroPortrait" alt="Aysha Hyder — Monochrome studio portrait">
+      <p class="hero-side-note" aria-hidden="true">
+        Presence<br>is about<br>silence<br>between<br>frames.
+      </p>
+      <div class="hero-glass-tag" aria-hidden="true">
+        <span class="hero-glass-name">Aysha Hyder</span>
+        <span class="hero-glass-divider"></span>
+        <span class="hero-glass-meta">Edition 2026</span>
+      </div>
     </div>
 
-    <!-- ── Portfolio Grid ─────────────────────────────────────── -->
-    <section id="portfolio" class="bento-section">
-        <div class="section-header">
-            <h2 class="animate-up">The <span>Gallery</span></h2>
-            <div class="section-header-right animate-up">
-                Selected works<br>
-                <span style="color: var(--text-dim); font-size: 0.62rem;">Fashion &bull; Editorial &bull;
-                    Portrait</span>
-            </div>
+    <div class="hero-panel-left">
+      <div class="hero-copy">
+        <div class="hero-top-row">
+          <span class="eyebrow">Archive 2026</span>
+          <span class="status-chip"><span class="status-dot" aria-hidden="true"></span>Available</span>
         </div>
 
-        <div class="bento-grid" id="bentoGrid">
-            <!-- gi-1: gallery1.jpeg — face is at top ~30%, needs top anchor -->
-            <div class="bento-item gi-1 reveal" data-src="images/gallery1.jpeg" data-index="0" tabindex="0"
-                role="button" aria-label="Open image 1">
-                <img src="images/gallery1.jpeg" alt="Editorial fashion portrait" loading="lazy"
-                    style="object-position: center 15%;">
-                <div class="bento-overlay">
-                    <div class="bento-overlay-content"><span class="bento-overlay-label">Editorial</span><span
-                            class="bento-overlay-num">01</span></div>
-                </div>
-            </div>
-            <!-- gi-2: gallery21.jpeg — close-up portrait, perfect for tall 4×2 cell -->
-            <div class="bento-item gi-2 reveal" data-src="images/gallery21.jpeg" data-index="1" tabindex="0"
-                role="button" aria-label="Open image 2">
-                <img src="images/gallery21.jpeg" alt="Warm close-up portrait" loading="lazy"
-                    style="object-position: center 30%;">
-                <div class="bento-overlay">
-                    <div class="bento-overlay-content"><span class="bento-overlay-label">Studio</span><span
-                            class="bento-overlay-num">02</span></div>
-                </div>
-            </div>
-            <!-- gi-3: gallery3.jpeg — tight face close-up, fills frame -->
-            <div class="bento-item gi-3 reveal" data-src="images/gallery3.jpeg" data-index="2" tabindex="0"
-                role="button" aria-label="Open image 3">
-                <img src="images/gallery3.jpeg" alt="Outdoor portrait" loading="lazy"
-                    style="object-position: center 30%;">
-                <div class="bento-overlay">
-                    <div class="bento-overlay-content"><span class="bento-overlay-label">Outdoor</span><span
-                            class="bento-overlay-num">03</span></div>
-                </div>
-            </div>
-            <!-- gi-4: gallery6.jpeg — face at ~40% down (top is plants), anchor to 40% -->
-            <div class="bento-item gi-4 reveal" data-src="images/gallery6.jpeg" data-index="3" tabindex="0"
-                role="button" aria-label="Open image 4">
-                <img src="images/gallery6.jpeg" alt="Editorial portrait" loading="lazy"
-                    style="object-position: center 40%;">
-                <div class="bento-overlay">
-                    <div class="bento-overlay-content"><span class="bento-overlay-label">Editorial</span><span
-                            class="bento-overlay-num">04</span></div>
-                </div>
-            </div>
-            <!-- gi-5: gallery7.jpeg — wide night street scene, landscape-friendly for short 3×1 cell -->
-            <div class="bento-item gi-5 reveal" data-src="images/gallery7.jpeg" data-index="4" tabindex="0"
-                role="button" aria-label="Open image 5">
-                <img src="images/gallery7.jpeg" alt="Night street portrait" loading="lazy"
-                    style="object-position: center 20%;">
-                <div class="bento-overlay">
-                    <div class="bento-overlay-content"><span class="bento-overlay-label">Portrait</span><span
-                            class="bento-overlay-num">05</span></div>
-                </div>
-            </div>
-            <!-- gi-6: SWITCHED to gallery9.jpeg — face right-center, wide 5-col cell shows full composition -->
-            <div class="bento-item gi-6 reveal" data-src="images/gallery9.jpeg" data-index="5" tabindex="0"
-                role="button" aria-label="Open image 6">
-                <img src="images/gallery9.jpeg" alt="Outdoor casual portrait" loading="lazy"
-                    style="object-position: 65% 35%;">
-                <div class="bento-overlay">
-                    <div class="bento-overlay-content"><span class="bento-overlay-label">Outdoor</span><span
-                            class="bento-overlay-num">06</span></div>
-                </div>
-            </div>
-            <!-- gi-7: gallery19.jpeg — studio dark portrait, tall 4×2 cell suits it well -->
-            <div class="bento-item gi-7 reveal" data-src="images/gallery19.jpeg" data-index="6" tabindex="0"
-                role="button" aria-label="Open image 7">
-                <img src="images/gallery19.jpeg" alt="Cinematic studio portrait" loading="lazy"
-                    style="object-position: center 25%;">
-                <div class="bento-overlay">
-                    <div class="bento-overlay-content"><span class="bento-overlay-label">Night</span><span
-                            class="bento-overlay-num">07</span></div>
-                </div>
-            </div>
-            <!-- gi-8: gallery8.jpeg — face at top 15–20%, saree full-body -->
-            <div class="bento-item gi-8 reveal" data-src="images/gallery8.jpeg" data-index="7" tabindex="0"
-                role="button" aria-label="Open image 8">
-                <img src="images/gallery8.jpeg" alt="Fashion saree portrait" loading="lazy"
-                    style="object-position: center 15%;">
-                <div class="bento-overlay">
-                    <div class="bento-overlay-content"><span class="bento-overlay-label">Fashion</span><span
-                            class="bento-overlay-num">08</span></div>
-                </div>
-            </div>
-        </div>
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-inner">Presence</span></span>
+          <span class="line-mask"><span class="line-inner">Beyond</span></span>
+          <span class="line-mask"><span class="line-inner">Frames</span></span>
+        </h1>
 
-        <div class="archive-action reveal">
-            <a href="gallery.html" class="btn-modern" id="archiveBtn">Explore Full Gallery ↗</a>
-        </div>
-    </section>
+        <p class="hero-description">
+          Where poise meets emotion. Contemporary fashion and editorial modeling crafted with
+          quiet confidence, versatility, and modern visual presence.
+        </p>
 
-    <!-- ── Marquee Ticker ─────────────────────────────────────── -->
-    <div class="marquee-strip" aria-hidden="true">
-        <div class="marquee-inner">
-            <span>Available for Collaboration</span>
-            <span>Editorial &amp; Campaign Work</span>
-            <span>Fashion Photography</span>
-            <span>Lookbook Shoots</span>
-            <span>Available for Collaboration</span>
-            <span>Editorial &amp; Campaign Work</span>
-            <span>Fashion Photography</span>
-            <span>Lookbook Shoots</span>
-            <span>Available for Collaboration</span>
-            <span>Editorial &amp; Campaign Work</span>
-            <span>Fashion Photography</span>
-            <span>Lookbook Shoots</span>
+        <div class="hero-actions">
+          <a href="#lookbook" class="btn-wine">
+            View Portfolio <span class="chevron" aria-hidden="true">&#8250;</span>
+          </a>
+          <a href="#motion" class="btn-outline">
+            Watch Reel
+          </a>
         </div>
+      </div>
     </div>
+  </section>
 
-    <!-- ── About Section ─────────────────────────────────────── -->
-    <section id="about" class="about-2026">
-        <div class="about-grid">
-            <div class="about-image-wrapper reveal-left">
-                <img src="images/about.jpeg" alt="Aysha — Model Portrait" loading="lazy">
-            </div>
-            <div class="about-content reveal-right">
+  <!-- ── Architectural Telemetry Bar ────────────────────────── -->
+  <div class="hero-telemetry" aria-label="Model profile coordinates">
+    <div class="container">
+      <div class="telemetry-inner">
+        <span>Base &nbsp;<strong>Kerala, India</strong></span>
+        <span>Coordinates &nbsp;<strong>10.85&deg; N / 76.27&deg; E</strong></span>
+        <span>Focus &nbsp;<strong>Editorial &middot; Campaign &middot; Lookbook</strong></span>
+        <span>Status &nbsp;<strong>Freelance / Open</strong></span>
+      </div>
+    </div>
+  </div>
 
-                <h2>Where <i>Vision</i><br>Meets Lens</h2>
-                <blockquote class="about-pull-quote">
-                    "Every photograph captures more than a look—it captures a feeling."
-                </blockquote>
-                <p class="about-body">
-                    I bring confidence, versatility, and authenticity to every shoot, turning creative visions into
-                    timeless stories. From editorial fashion spreads to intimate portrait sessions, I approach every
-                    frame with intention and emotion.
-                </p>
-                <div class="about-specs">
-                    <div class="about-spec">
-                        <span class="about-spec-key">Based</span>
-                        <span class="about-spec-val">Kerala, India</span>
-                    </div>
-                    <div class="about-spec">
-                        <span class="about-spec-key">Available</span>
-                        <span class="about-spec-val">Open to Projects</span>
-                    </div>
-                    <div class="about-spec">
-                        <span class="about-spec-key">Specialty</span>
-                        <span class="about-spec-val">Fashion, Portrait</span>
-                    </div>
-                </div>
-                <a href="#contact" class="btn-modern" id="aboutCta">Let's Create Together</a>
-            </div>
+  <!-- ── Curated Lookbook Strip (4 Staggered Studio Plates) ─── -->
+  <section class="lookbook-section" id="lookbook">
+    <div class="container">
+      <div class="lookbook-header reveal">
+        <div>
+          <span class="eyebrow">Selected Editorial // 01&ndash;04</span>
+          <h2 class="section-serif-title">Ethereal <em>Portraits</em></h2>
         </div>
-    </section>
-
-    <section id="contact" class="contact-2026">
-        <div class="contact-wrapper">
-            <div class="reveal contact-left">
-                <p class="contact-eyebrow">Open to Opportunities</p>
-                <h2 class="giant-heading">Let's <i>Connect.</i></h2>
-                <p class="contact-tagline">Whether it's a campaign, lookbook, or creative collaboration — let's make
-                    something great together.</p>
-            </div>
-
-            <div class="contact-right reveal">
-                <div class="contact-row" tabindex="0" role="link"
-                    onclick="window.open('https://www.instagram.com/ay.ysshhaa?igsh=cXRuY2tuN21nN2Zi', '_blank')">
-                    <span class="contact-num">01</span>
-                    <span class="contact-label">Instagram</span>
-                    <a href="https://www.instagram.com/ay.ysshhaa?igsh=cXRuY2tuN21nN2Zi" class="contact-link"
-                        id="instagramLink" target="_blank" rel="noopener noreferrer">
-                        @ay.ysshhaa <i class="contact-arrow">↗</i>
-                    </a>
-                </div>
-
-                <div class="contact-row" tabindex="0" role="link"
-                    onclick="window.open('https://www.linkedin.com/in/aysha-hyder-53ba15283', '_blank')">
-                    <span class="contact-num">02</span>
-                    <span class="contact-label">LinkedIn</span>
-                    <a href="https://www.linkedin.com/in/aysha-hyder-53ba15283" class="contact-link" id="linkedinLink"
-                        target="_blank" rel="noopener noreferrer">
-                        Aysha Hyder <i class="contact-arrow">↗</i>
-                    </a>
-                </div>
-
-                <div class="contact-row" tabindex="0" role="link"
-                    onclick="window.location.href='mailto:ayshaahyder@gmail.com'">
-                    <span class="contact-num">03</span>
-                    <span class="contact-label">Email</span>
-                    <a href="mailto:ayshaahyder@gmail.com" class="contact-link" id="emailLink">
-                        ayshaahyder@gmail.com <i class="contact-arrow">↗</i>
-                    </a>
-                </div>
-            </div>
+        <div>
+          <p class="section-body" style="margin-bottom: 1.4rem;">
+            A curated study of sculpted studio light, quiet confidence, and modern editorial
+            silhouettes.
+          </p>
+          <a href="gallery.html" class="link-editorial">
+            Explore Full Archive (15) <span aria-hidden="true">&#8250;</span>
+          </a>
         </div>
-    </section>
+      </div>
 
-    <footer class="footer-2026">
-        <span>&copy; 2026 Aysha. All rights reserved.</span>
-        <span>Editorial Model Portfolio</span>
-    </footer>
+      <div class="lookbook-strip">
+        <article class="editorial-card reveal" data-cursor="VIEW" data-src="images/editorial-1.jpg"
+          data-caption="01 — Noir &amp; Burgundy / Studio Editorial" tabindex="0" role="button"
+          aria-label="View Noir and Burgundy studio editorial">
+          <span class="card-index-badge">01</span>
+          <img src="images/editorial-1.jpg" alt="Aysha in black top against deep burgundy studio backdrop"
+            loading="lazy">
+          <div class="editorial-card-caption">
+            <span class="card-title">Noir &amp; Wine</span>
+            <span class="card-tag">Studio</span>
+          </div>
+        </article>
 
-    <script>
+        <article class="editorial-card reveal" data-cursor="VIEW" data-src="images/editorial-2.jpg"
+          data-caption="02 — Soft Drape / Warm Ivory Plaster" tabindex="0" role="button"
+          aria-label="View Soft Drape fashion lookbook">
+          <span class="card-index-badge">02</span>
+          <img src="images/editorial-2.jpg" alt="Aysha in blush saree against warm ivory plaster wall"
+            loading="lazy">
+          <div class="editorial-card-caption">
+            <span class="card-title">Soft Drape</span>
+            <span class="card-tag">Fashion</span>
+          </div>
+        </article>
 
-        // ── Nav Scroll Behaviour ──────────────────────────────
-        const nav = document.getElementById('mainNav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 60);
-        }, { passive: true });
+        <article class="editorial-card reveal" data-cursor="VIEW" data-src="images/editorial-4.jpg"
+          data-caption="03 — Crimson Poise / Limestone Studio" tabindex="0" role="button"
+          aria-label="View Crimson Poise editorial">
+          <span class="card-index-badge">03</span>
+          <img src="images/editorial-4.jpg" alt="Aysha in crimson shirt inside minimalist limestone studio"
+            loading="lazy">
+          <div class="editorial-card-caption">
+            <span class="card-title">Crimson Poise</span>
+            <span class="card-tag">Editorial</span>
+          </div>
+        </article>
 
-        // ── Intersection Observer ─────────────────────────────
-        const revealEls = document.querySelectorAll('.reveal, .animate-up, .reveal-left, .reveal-right');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-        revealEls.forEach(el => observer.observe(el));
+        <article class="editorial-card reveal" data-cursor="VIEW" data-src="images/editorial-3.jpg"
+          data-caption="04 — Sculpted Form / Warm Sand Studio" tabindex="0" role="button"
+          aria-label="View Sculpted Form studio editorial">
+          <span class="card-index-badge">04</span>
+          <img src="images/editorial-3.jpg" alt="Aysha editorial studio pose against warm sand backdrop"
+            loading="lazy">
+          <div class="editorial-card-caption">
+            <span class="card-title">Sculpted Form</span>
+            <span class="card-tag">Studio</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        // ── Lightbox ──────────────────────────────────────────
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const lightboxClose = document.getElementById('lightboxClose');
-        const lightboxPrev = document.getElementById('lightboxPrev');
-        const lightboxNext = document.getElementById('lightboxNext');
+  <!-- ── Cinematic Motion Reel Band ─────────────────────────── -->
+  <section class="motion-section" id="motion">
+    <div class="container">
+      <div class="motion-header reveal">
+        <div>
+          <span class="eyebrow eyebrow--light">Motion Archive // 2026</span>
+          <h2 class="section-serif-title section-serif-title--light">In <em>Motion</em></h2>
+        </div>
+        <p class="section-body section-body--light">
+          Movement, poise, and screen presence captured across campaign reels and editorial
+          sessions. Select any reel to watch with audio.
+        </p>
+      </div>
 
-        const bentoItems = Array.from(document.querySelectorAll('.bento-item[data-src]'));
-        let currentIndex = 0;
+      <div class="motion-grid">
+        <article class="reel-card reveal" data-cursor="PLAY" data-video="videos/video1.mp4"
+          data-caption="Reel 01 — Garden Stillness" tabindex="0" role="button" aria-label="Play Garden Stillness reel">
+          <video class="reel-crop-bars" src="videos/video1.mp4" autoplay muted loop playsinline
+            preload="metadata"></video>
+          <div class="reel-hud">
+            <div class="reel-top">
+              <span class="reel-pill">REEL 01</span>
+              <span class="reel-pill">OUTDOOR &middot; LOOP</span>
+            </div>
+            <div class="reel-bottom">
+              <span class="reel-title">Garden Stillness</span>
+              <span class="reel-play-label">Play &#9654;</span>
+            </div>
+          </div>
+        </article>
 
-        function openLightbox(index) {
-            currentIndex = index;
-            lightboxImg.src = bentoItems[index].dataset.src;
-            lightboxImg.alt = bentoItems[index].querySelector('img').alt;
-            lightbox.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
+        <article class="reel-card reveal" data-cursor="PLAY" data-video="videos/video2.mp4"
+          data-caption="Reel 02 — Ivory Veil" tabindex="0" role="button" aria-label="Play Ivory Veil reel">
+          <video src="videos/video2.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="reel-hud">
+            <div class="reel-top">
+              <span class="reel-pill">REEL 02</span>
+              <span class="reel-pill">ETHNIC &middot; LOOP</span>
+            </div>
+            <div class="reel-bottom">
+              <span class="reel-title">Ivory Veil</span>
+              <span class="reel-play-label">Play &#9654;</span>
+            </div>
+          </div>
+        </article>
 
-        function closeLightbox() {
-            lightbox.classList.remove('open');
-            document.body.style.overflow = '';
-        }
+        <article class="reel-card reveal" data-cursor="PLAY" data-video="videos/video3.mp4"
+          data-caption="Reel 03 — Under the Canopy" tabindex="0" role="button" aria-label="Play Under the Canopy reel">
+          <video src="videos/video3.mp4" poster="images/gallery28.jpeg" muted playsinline preload="none"
+            data-hover-play="true"></video>
+          <div class="reel-hud">
+            <div class="reel-top">
+              <span class="reel-pill">REEL 03</span>
+              <span class="reel-pill">HOVER &middot; PLAY</span>
+            </div>
+            <div class="reel-bottom">
+              <span class="reel-title">Under the Canopy</span>
+              <span class="reel-play-label">Play &#9654;</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        function prevImage() {
-            currentIndex = (currentIndex - 1 + bentoItems.length) % bentoItems.length;
-            lightboxImg.src = bentoItems[currentIndex].dataset.src;
-        }
+  <!-- ── Agency Dossier / About Section ─────────────────────── -->
+  <section class="story-section" id="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-media reveal">
+          <div class="story-frame">
+            <img src="images/editorial-story.jpg" alt="Aysha Hyder — Studio side profile portrait" loading="lazy">
+          </div>
+          <div class="story-caption">
+            <span>DOSSIER // 01</span>
+            <span>KERALA, INDIA</span>
+          </div>
+        </div>
 
-        function nextImage() {
-            currentIndex = (currentIndex + 1) % bentoItems.length;
-            lightboxImg.src = bentoItems[currentIndex].dataset.src;
-        }
+        <div class="story-copy reveal">
+          <span class="eyebrow">Model Dossier</span>
+          <h2 class="section-serif-title">Where <em>Vision</em><br>Meets the Lens</h2>
+          <blockquote class="story-quote">
+            “Every photograph captures more than a look—it captures a feeling.”
+          </blockquote>
+          <p class="section-body">
+            I bring confidence, versatility, and authenticity to every shoot, turning creative
+            direction into timeless visual stories. From designer lookbooks and fashion campaigns
+            to intimate studio portraits, every frame is approached with clarity and emotion.
+          </p>
 
-        bentoItems.forEach((item, i) => {
-            item.addEventListener('click', () => openLightbox(i));
-            item.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') openLightbox(i);
-            });
+          <div class="dossier-grid">
+            <div class="dossier-cell">
+              <span class="dossier-key">Location</span>
+              <span class="dossier-val">Kerala, India</span>
+            </div>
+            <div class="dossier-cell">
+              <span class="dossier-key">Representation</span>
+              <span class="dossier-val">Independent / Freelance</span>
+            </div>
+            <div class="dossier-cell">
+              <span class="dossier-key">Disciplines</span>
+              <span class="dossier-val">Fashion, Editorial, Portrait</span>
+            </div>
+            <div class="dossier-cell">
+              <span class="dossier-key">Booking Status</span>
+              <span class="dossier-val">Open for 2026 Projects</span>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn-wine">
+            Book a Shoot <span class="chevron" aria-hidden="true">&#8250;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact & Direct Bookings ──────────────────────────── -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-left reveal">
+          <span class="eyebrow">Direct Bookings</span>
+          <h2 class="section-serif-title">Let's Create<br><em>Together</em></h2>
+          <p class="section-body">
+            Available for fashion campaigns, designer lookbooks, editorial spreads, and creative
+            collaborations across India and international travel.
+          </p>
+          <button class="copy-email-btn" id="copyEmailBtn" type="button">
+            <span id="copyEmailText">Copy Email Address</span>
+          </button>
+        </div>
+
+        <div class="contact-list reveal">
+          <a href="https://www.instagram.com/ay.ysshhaa?igsh=cXRuY2tuN21nN2Zi" class="contact-item" target="_blank"
+            rel="noopener noreferrer">
+            <span class="contact-index">01</span>
+            <span class="contact-channel">Instagram</span>
+            <span class="contact-handle">@ay.ysshhaa</span>
+            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/aysha-hyder-53ba15283" class="contact-item" target="_blank"
+            rel="noopener noreferrer">
+            <span class="contact-index">02</span>
+            <span class="contact-channel">LinkedIn</span>
+            <span class="contact-handle">Aysha Hyder</span>
+            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a href="mailto:ayshaahyder@gmail.com" class="contact-item">
+            <span class="contact-index">03</span>
+            <span class="contact-channel">Email</span>
+            <span class="contact-handle">ayshaahyder@gmail.com</span>
+            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Signature Burgundy Footer ──────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-quote-wrap">
+          <span class="footer-quote-mark" aria-hidden="true">&ldquo;</span>
+          <p class="footer-quote">
+            Every photograph captures more than a look—it captures a feeling.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#lookbook">Portfolio</a>
+          <a href="#motion">Motion</a>
+          <a href="#story">About</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-socials" aria-label="Social profiles">
+          <a href="https://www.instagram.com/ay.ysshhaa?igsh=cXRuY2tuN21nN2Zi" target="_blank"
+            rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          <a href="https://www.linkedin.com/in/aysha-hyder-53ba15283" target="_blank"
+            rel="noopener noreferrer" aria-label="LinkedIn">IN</a>
+          <a href="mailto:ayshaahyder@gmail.com" aria-label="Email">EM</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aysha Hyder &nbsp;|&nbsp; All Rights Reserved</span>
+        <a href="#top" class="back-to-top">Back to Top <span aria-hidden="true">&#8963;</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll progress bar + glass header + active nav dot scroll-spy
+    const siteHeader = document.getElementById('siteHeader');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const navLinks = Array.from(document.querySelectorAll('.nav-center .nav-link'));
+    const sectionMap = [
+      { id: 'top', href: '#top' },
+      { id: 'lookbook', href: '#lookbook' },
+      { id: 'motion', href: '#motion' },
+      { id: 'story', href: '#story' },
+      { id: 'contact', href: '#contact' }
+    ];
+
+    function setActiveNav(href) {
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('href') === href);
+      });
+    }
+
+    function syncScrollState() {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0;
+      scrollProgress.style.width = `${pct}%`;
+
+      siteHeader.classList.toggle('scrolled', scrollY > 36);
+
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveNav('#contact');
+        return;
+      }
+
+      const pos = scrollY + 190;
+      let activeHref = '#top';
+      for (const item of sectionMap) {
+        if (item.id === 'top') continue;
+        const el = document.getElementById(item.id);
+        if (el && pos >= el.offsetTop) activeHref = item.href;
+      }
+      setActiveNav(activeHref);
+    }
+
+    navLinks.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        link.addEventListener('click', () => setActiveNav(href));
+      }
+    });
+
+    window.addEventListener('scroll', syncScrollState, { passive: true });
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash) setActiveNav(window.location.hash);
+    });
+    if (window.location.hash) {
+      setActiveNav(window.location.hash);
+    } else {
+      syncScrollState();
+    }
+
+    // Subtle desktop parallax on hero monochrome portrait
+    const heroPortrait = document.getElementById('heroPortrait');
+    if (heroPortrait && window.matchMedia('(pointer: fine)').matches) {
+      document.querySelector('.hero-editorial').addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * -14;
+        const y = (e.clientY / window.innerHeight - 0.5) * -8;
+        heroPortrait.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      }, { passive: true });
+    }
+
+    // Floating editorial cursor pill for media cards
+    const cursorPill = document.getElementById('cursorPill');
+    if (cursorPill && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        cursorPill.style.left = `${e.clientX}px`;
+        cursorPill.style.top = `${e.clientY}px`;
+      }, { passive: true });
+
+      document.querySelectorAll('[data-cursor]').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          cursorPill.textContent = el.dataset.cursor;
+          cursorPill.classList.add('is-visible');
         });
-
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightboxPrev.addEventListener('click', prevImage);
-        lightboxNext.addEventListener('click', nextImage);
-
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
+        el.addEventListener('mouseleave', () => {
+          cursorPill.classList.remove('is-visible');
         });
+      });
+    }
 
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('open')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') prevImage();
-            if (e.key === 'ArrowRight') nextImage();
-        });
-    </script>
+    // Slide-out drawer
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerClose = document.getElementById('drawerClose');
+
+    function setDrawer(open) {
+      mobileDrawer.classList.toggle('open', open);
+      drawerBackdrop.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    menuToggle.addEventListener('click', () => setDrawer(true));
+    drawerClose.addEventListener('click', () => setDrawer(false));
+    drawerBackdrop.addEventListener('click', () => setDrawer(false));
+    document.querySelectorAll('.drawer-link').forEach((link) => {
+      link.addEventListener('click', () => setDrawer(false));
+    });
+
+    // Reveal animations
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    // One-click copy email
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyEmailText = document.getElementById('copyEmailText');
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('ayshaahyder@gmail.com');
+        copyEmailBtn.classList.add('is-copied');
+        copyEmailText.textContent = 'Copied — ayshaahyder@gmail.com ✓';
+        setTimeout(() => {
+          copyEmailBtn.classList.remove('is-copied');
+          copyEmailText.textContent = 'Copy Email Address';
+        }, 2200);
+      } catch {
+        window.location.href = 'mailto:ayshaahyder@gmail.com';
+      }
+    });
+
+    // Hover-to-play for short Reel 03 — crisp poster at rest, smooth slow-mo on hover
+    document.querySelectorAll('video[data-hover-play="true"]').forEach((vid) => {
+      const card = vid.closest('.reel-card');
+      card.addEventListener('mouseenter', () => {
+        vid.playbackRate = 0.65;
+        vid.loop = true;
+        vid.play().catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => {
+        vid.pause();
+        vid.load();
+      });
+    });
+
+    // Unified Lightbox for Portraits + Motion Reels
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxVideo = document.getElementById('lightboxVideo');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const mediaCards = Array.from(document.querySelectorAll('.editorial-card[data-src], .reel-card[data-video]'));
+    let activeIdx = 0;
+
+    function showLightbox(idx) {
+      activeIdx = (idx + mediaCards.length) % mediaCards.length;
+      const card = mediaCards[activeIdx];
+      lightboxCaption.textContent = card.dataset.caption || '';
+
+      if (card.dataset.video) {
+        lightbox.classList.add('is-video');
+        lightboxVideo.src = card.dataset.video;
+        lightboxVideo.currentTime = 0;
+        lightboxVideo.play().catch(() => {});
+      } else {
+        lightbox.classList.remove('is-video');
+        lightboxVideo.pause();
+        lightboxVideo.removeAttribute('src');
+        lightboxImg.src = card.dataset.src;
+        lightboxImg.alt = card.querySelector('img')?.alt || 'Editorial portrait';
+      }
+
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideLightbox() {
+      lightbox.classList.remove('open');
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+      document.body.style.overflow = '';
+    }
+
+    mediaCards.forEach((card, i) => {
+      card.addEventListener('click', () => showLightbox(i));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          showLightbox(i);
+        }
+      });
+    });
+
+    document.getElementById('lightboxClose').addEventListener('click', hideLightbox);
+    document.getElementById('lightboxPrev').addEventListener('click', () => showLightbox(activeIdx - 1));
+    document.getElementById('lightboxNext').addEventListener('click', () => showLightbox(activeIdx + 1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) hideLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') hideLightbox();
+      if (e.key === 'ArrowLeft') showLightbox(activeIdx - 1);
+      if (e.key === 'ArrowRight') showLightbox(activeIdx + 1);
+    });
+  </script>
 </body>
 
 </html>
